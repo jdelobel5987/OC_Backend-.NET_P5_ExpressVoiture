@@ -16,5 +16,7 @@ namespace ExpressVoiture.Models.Entities
         public Model Model { get; set; } = null!;
 
         public ICollection<Repair> Repairs { get; set; } = new List<Repair>();
+
+        public ICollection<VehicleMedia> Medias { get; set; } = new List<VehicleMedia>();
     }
 }

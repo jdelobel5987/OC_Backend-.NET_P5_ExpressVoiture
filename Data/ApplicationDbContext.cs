@@ -15,6 +15,7 @@ namespace ExpressVoiture.Data
         public DbSet<Repair> Repairs => Set<Repair>();
         public DbSet<RepairType> RepairTypes => Set<RepairType>();
         public DbSet<VehicleListing> VehiclesListing => Set<VehicleListing>();
+        public DbSet<VehicleMedia> VehicleMedias => Set<VehicleMedia>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -146,6 +147,35 @@ namespace ExpressVoiture.Data
                     .WithOne()
                     .HasForeignKey<VehicleListing>(vl => vl.VehicleId)
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<VehicleMedia>(entity =>
+            {
+                entity.HasKey(vm => vm.Id);
+
+                entity.HasIndex(vm => new
+                    {
+                        vm.VehicleId,
+                        vm.IsPrimary
+                    })
+                    .IsUnique()
+                    .HasFilter("[IsPrimary] = 1");
+
+                entity.Property(vm => vm.Name)
+                    .IsRequired()
+                    .HasMaxLength(255);
+
+                entity.Property(vm => vm.Url)
+                    .IsRequired()
+                    .HasMaxLength(500);
+
+                entity.Property(vm => vm.IsPrimary)
+                    .IsRequired();
+
+                entity.HasOne(vm => vm.Vehicle)
+                    .WithMany(vehicle => vehicle.Medias)
+                    .HasForeignKey(vm => vm.VehicleId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             // Seed des données (inventaire client)

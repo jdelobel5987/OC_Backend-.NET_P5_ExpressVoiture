@@ -564,6 +564,39 @@ namespace ExpressVoiture.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ExpressVoiture.Models.Entities.VehicleMedia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("VehicleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VehicleId", "IsPrimary")
+                        .IsUnique()
+                        .HasFilter("[IsPrimary] = 1");
+
+                    b.ToTable("VehicleMedias");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -829,6 +862,17 @@ namespace ExpressVoiture.Data.Migrations
                     b.Navigation("Vehicle");
                 });
 
+            modelBuilder.Entity("ExpressVoiture.Models.Entities.VehicleMedia", b =>
+                {
+                    b.HasOne("ExpressVoiture.Models.Entities.Vehicle", "Vehicle")
+                        .WithMany("Medias")
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Vehicle");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -882,6 +926,8 @@ namespace ExpressVoiture.Data.Migrations
 
             modelBuilder.Entity("ExpressVoiture.Models.Entities.Vehicle", b =>
                 {
+                    b.Navigation("Medias");
+
                     b.Navigation("Repairs");
                 });
 #pragma warning restore 612, 618
