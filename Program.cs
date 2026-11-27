@@ -30,6 +30,7 @@ builder.Services.AddScoped<IVehicleListingService, VehicleListingService>();
 builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
 builder.Services.AddScoped<IBrandAdminService, BrandAdminService>();
 builder.Services.AddScoped<IModelAdminService, ModelAdminService>();
+builder.Services.AddScoped<IRepairTypeAdminService, RepairTypeAdminService>();
 
 // Repositories
 builder.Services.AddScoped<IVehicleListingRepository, VehicleListingRepository>();
@@ -38,6 +39,7 @@ builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
 builder.Services.AddScoped<IRepairRepository, RepairRepository>();
 builder.Services.AddScoped<IBrandRepository, BrandRepository>();
 builder.Services.AddScoped<IModelRepository, ModelRepository>();
+builder.Services.AddScoped<IRepairTypeRepository, RepairTypeRepository>();
 
 var app = builder.Build();
 
