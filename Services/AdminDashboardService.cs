@@ -7,7 +7,8 @@ public class AdminDashboardService(
     IVehicleRepository vehicleRepository,
     IPurchaseRepository purchaseRepository,
     IRepairRepository repairRepository,
-    IVehicleListingRepository vehicleListingRepository)
+    IVehicleListingRepository vehicleListingRepository,
+    IVehicleMediaRepository mediaRepository)
     : IAdminDashboardService
 {
     public async Task<AdminDashboardViewModel> GetDashboardAsync(int? vehicleId)
@@ -19,6 +20,11 @@ public class AdminDashboardService(
             vehicleId.HasValue && vehicles.Any(v => v.Id == vehicleId.Value)
                 ? vehicleId
                 : null;
+
+        var selectedMedias =
+            selectedVehicleId.HasValue
+                ? await mediaRepository.GetByVehicleIdAsync(selectedVehicleId.Value)
+                : [];
 
         var selectedVehicle =
             selectedVehicleId.HasValue
@@ -108,6 +114,20 @@ public class AdminDashboardService(
                         SaleDate = selectedListing.SaleDate,
                         SalePrice = selectedListing.SalePrice
                     }
+            },
+
+            MediaBlock = new AdminVehicleMediaBlockViewModel
+            {
+                VehicleId = selectedVehicleId,
+
+                Medias = [
+                    ..selectedMedias.Select(media => new AdminVehicleMediaViewModel{
+                        Id = media.Id,
+                        Name = media.Name,
+                        Url = media.Url,
+                        IsPrimary = media.IsPrimary
+                    })
+                ]
             }
         };
     }

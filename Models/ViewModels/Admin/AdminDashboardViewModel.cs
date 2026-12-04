@@ -8,4 +8,5 @@ public class AdminDashboardViewModel
     public AdminPurchaseBlockViewModel PurchaseBlock { get; init; } = new();
     public AdminRepairsBlockViewModel RepairsBlock { get; init; } = new();
     public AdminVehicleListingBlockViewModel ListingBlock { get; init; } = new();
+    public AdminVehicleMediaBlockViewModel MediaBlock { get; init; } = new();
 }

@@ -1,0 +1,45 @@
+﻿@model AdminVehicleMediaBlockViewModel
+
+<section class="card mt-4">
+    <div class="card-body">
+        <h2 class="card-title">Médias du véhicule</h2>
+
+        @if (Model.Medias.Count == 0)
+        {
+            <p class="text-muted">
+                Aucune image associée au véhicule sélectionné.
+            </p>
+        }
+        else
+        {
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                @foreach (var media in Model.Medias)
+                {
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="@media.Url" alt="@media.Name" class="card-img-top"
+                                 style="height: 150px; object-fit: cover;" />
+
+                            <div class="card-body">
+                                <p class="card-text">
+                                    @media.Name
+                                </p>
+
+                                @if (media.IsPrimary)
+                                {
+                                    <span class="badge text-bg-primary">
+                                        Principale
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <a asp-area="Admin" asp-controller="VehicleMedias" asp-action="Index" class="btn btn-outline-primary mt-3">
+            Gérer les médias
+        </a>
+    </div>
+</section>

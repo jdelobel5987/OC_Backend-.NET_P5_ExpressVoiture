@@ -28,6 +28,13 @@
                 Gestion des types de réparation
             </a>
 
+            <a asp-area="Admin"
+               asp-controller="VehicleMedias"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Gestion des medias
+            </a>
+
         </div>
     </div>
 </section>
@@ -71,7 +78,8 @@ else
 <partial name="_VehicleDetails" model="Model.SelectedVehicle" />
 <partial name="_Purchase" model="Model.PurchaseBlock" />
 <partial name="_Repairs" model="Model.RepairsBlock" />
-<partial name="_VehicleListing" model="Model.ListingBlock" />   
+<partial name="_VehicleListing" model="Model.ListingBlock" />
+<partial name="_VehicleMedias" model="Model.MediaBlock" />
 }
 
 
