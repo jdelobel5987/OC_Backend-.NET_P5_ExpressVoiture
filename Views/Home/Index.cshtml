@@ -17,6 +17,7 @@
 				<th>Année</th>
 				<th>Prix</th>
 				<th>Date de disponibilité</th>
+				<th>Photo</th>
 				<th>Détails</th>
 			</tr>
 		</thead>
@@ -32,10 +33,22 @@
 					<td>@item.AskingPrice.ToString("C")</td>
 					<td>@item.AvailabilityDate</td>
 					<td>
-						<a asp-controller="VehicleListings"
-							asp-action="Details"
-							asp-route-id="@item.ListingId"
-							class="btn btn-primary">
+						@if (!string.IsNullOrWhiteSpace(item.PrimaryMediaUrl))
+						{
+							<img src="@item.PrimaryMediaUrl" alt="@item.BrandName @item.ModelName" class="img-thumbnail" style="width: 120px;
+							height: 80px;
+							object-fit: cover;" />
+						}
+						else
+						{
+							<span class="text-muted">
+								Aucune photo
+							</span>
+						}
+					</td>
+					<td>
+						<a asp-controller="VehicleListings" asp-action="Details" asp-route-id="@item.ListingId"
+						   class="btn btn-primary">
 							Voir les détails
 						</a>
 					</td>

@@ -20,7 +20,8 @@ namespace ExpressVoiture.Services
                     Year = dto.Year,
                     Version = dto.Version,
                     ModelName = dto.ModelName,
-                    BrandName = dto.BrandName
+                    BrandName = dto.BrandName,
+                    PrimaryMediaUrl = dto.PrimaryMediaUrl
                 })
                 .ToList();
         }
@@ -40,7 +41,14 @@ namespace ExpressVoiture.Services
                     Version = details.Version,
                     ModelName = details.ModelName,
                     BrandName = details.BrandName,
-                    Repairs = [..details.Repairs]
+                    Repairs = [..details.Repairs],
+                    Medias = [..details.Medias.Select(media => new VehicleMediaItemViewModel
+                    {
+                        Id = media.Id,
+                        Name = media.Name,
+                        Url = media.Url,
+                        IsPrimary = media.IsPrimary
+                    })]
                 };
         }
 

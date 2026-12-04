@@ -10,5 +10,6 @@
         public string ModelName { get; set; } = string.Empty;
         public string BrandName { get; set; } = string.Empty;
         public List<string> Repairs { get; set; } = [];
+        public List<VehicleMediaItemViewModel> Medias { get; set; } = [];
     }
 }

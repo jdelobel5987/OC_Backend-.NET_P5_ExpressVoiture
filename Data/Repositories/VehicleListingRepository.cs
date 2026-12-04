@@ -25,7 +25,11 @@ namespace ExpressVoiture.Data.Repositories
                     Year = vl.Vehicle.Year,
                     Version = vl.Vehicle.Version,
                     ModelName = vl.Vehicle.Model.Name,
-                    BrandName = vl.Vehicle.Model.Brand.Name
+                    BrandName = vl.Vehicle.Model.Brand.Name,
+                    PrimaryMediaUrl = vl.Vehicle.Medias
+                        .Where(media => media.IsPrimary)
+                        .Select(media => media.Url)
+                        .FirstOrDefault()
                 })
                 .ToListAsync();
         }
@@ -46,6 +50,17 @@ namespace ExpressVoiture.Data.Repositories
                     BrandName = vl.Vehicle.Model.Brand.Name,
                     Repairs = vl.Vehicle.Repairs
                         .Select(r => r.RepairType.Name)
+                        .ToList(),
+                    Medias = vl.Vehicle.Medias
+                        .OrderByDescending(media => media.IsPrimary)
+                        .ThenBy(media => media.Name)
+                        .Select(media => new VehicleMediaItemDto
+                        {
+                            Id = media.Id,
+                            Name = media.Name,
+                            Url = media.Url,
+                            IsPrimary = media.IsPrimary
+                        })
                         .ToList()
                 })
                 .FirstOrDefaultAsync();

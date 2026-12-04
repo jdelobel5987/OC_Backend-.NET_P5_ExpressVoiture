@@ -10,32 +10,63 @@
 <p>Prix : @Model.AskingPrice.ToString("C")</p>
 
 <p>Liste des réparations récentes : </p>
-@if(Model.Repairs is not null)
+@if (Model.Repairs.Count > 0)
 {
 	<ul>
-		@foreach(var repair in Model.Repairs)
+		@foreach (var repair in Model.Repairs)
 		{
 			<li>@repair</li>
 		}
 	</ul>
-} else
+}
+else
 {
 	<p>Aucune réparation avant revente</p>
 }
 
+<h2 class="mt-4">Photos du véhicule</h2>
+
+@if (Model.Medias.Count == 0)
+{
+	<p class="text-muted">
+		Aucune photo disponible.
+	</p>
+}
+else
+{
+	<div class="row row-cols-2 row-cols-md-4 g-3">
+		@foreach (var media in Model.Medias)
+		{
+			<div class="col">
+				<div class="card h-100">
+					<img src="@media.Url" alt="@media.Name" class="card-img-top" style="height: 180px;
+					object-fit: cover;" />
+
+					<div class="card-body">
+						<p class="card-text">
+							@media.Name
+						</p>
+
+						@if (media.IsPrimary)
+						{
+							<span class="badge text-bg-primary">
+								Photo principale
+							</span>
+						}
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+}
+
 @if (SignInManager.IsSignedIn(User))
 {
-	<a asp-controller="VehicleListings"
-	asp-action="Edit"
-	asp-route-id="@Model.ListingId"
-	class="btn btn-warning">
+	<a asp-controller="VehicleListings" asp-action="Edit" asp-route-id="@Model.ListingId" class="btn btn-warning">
 		Modifier
 	</a>
 
-	<a asp-controller="VehicleListings"
-	asp-action="Delete"
-	asp-route-id="@Model.ListingId"
-	class="btn btn-danger">
+	<a asp-controller="VehicleListings" asp-action="Delete" asp-route-id="@Model.ListingId" class="btn btn-danger">
 		Supprimer
 	</a>
 }

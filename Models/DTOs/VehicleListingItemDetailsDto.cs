@@ -12,5 +12,6 @@ namespace ExpressVoiture.Models.DTOs
         public string ModelName { get; init; } = string.Empty;
         public string BrandName { get; init; } = string.Empty;
         public List<string> Repairs { get; init; } = [];
+        public List<VehicleMediaItemDto> Medias {get; init; } = [];
     }
 }
