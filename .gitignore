@@ -16,3 +16,6 @@ appsettings.Development.json
 .env
 .env.*
 secrets.json
+
+# static files
+wwwroot/uploads/

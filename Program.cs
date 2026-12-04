@@ -31,6 +31,8 @@ builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
 builder.Services.AddScoped<IBrandAdminService, BrandAdminService>();
 builder.Services.AddScoped<IModelAdminService, ModelAdminService>();
 builder.Services.AddScoped<IRepairTypeAdminService, RepairTypeAdminService>();
+builder.Services.AddScoped<IVehicleMediaAdminService, VehicleMediaAdminService>();
+builder.Services.AddScoped<IMediaStorageService, LocalMediaStorageService>();
 
 // Repositories
 builder.Services.AddScoped<IVehicleListingRepository, VehicleListingRepository>();
@@ -40,6 +42,7 @@ builder.Services.AddScoped<IRepairRepository, RepairRepository>();
 builder.Services.AddScoped<IBrandRepository, BrandRepository>();
 builder.Services.AddScoped<IModelRepository, ModelRepository>();
 builder.Services.AddScoped<IRepairTypeRepository, RepairTypeRepository>();
+builder.Services.AddScoped<IVehicleMediaRepository, VehicleMediaRepository>();
 
 var app = builder.Build();
 
@@ -56,6 +59,7 @@ else
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();

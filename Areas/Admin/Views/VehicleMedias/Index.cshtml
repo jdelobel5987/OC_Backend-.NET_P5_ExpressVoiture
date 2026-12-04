@@ -1,0 +1,218 @@
+﻿@model VehicleMediaIndexViewModel
+
+<h1>Gestion des médias</h1>
+
+<form asp-area="Admin" asp-controller="VehicleMedias" asp-action="Index" method="get">
+
+    <div class="mb-3">
+        <label asp-for="SelectedVehicleId" class="form-label">
+            Véhicule sélectionné
+        </label>
+
+        <select asp-for="SelectedVehicleId" class="form-select" onchange="this.form.submit()">
+
+            <option value="">
+                -- Tous les véhicules --
+            </option>
+
+            @foreach (var vehicle in Model.VehicleOptions)
+            {
+                if (Model.SelectedVehicleId == vehicle.Id)
+                {
+                    <option value="@vehicle.Id" selected>
+                        @vehicle.DisplayName
+                    </option>
+                }
+                else
+                {
+                    <option value="@vehicle.Id">
+                        @vehicle.DisplayName
+                    </option>
+                }
+            }
+        </select>
+    </div>
+</form>
+
+
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">
+        @error
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+
+        <h2 class="h4">Médias</h2>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Véhicule</th>
+                        <th>Nom</th>
+                        <th>Miniature</th>
+                        <th>Principale</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var media in Model.Medias)
+                    {
+                        <tr>
+                            <td>@media.VehicleName</td>
+                            <td>@media.Name</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(media.Url))
+                                {
+                                    <img src="@media.Url" alt="@media.Name" class="img-thumbnail" style="max-width: 100px; 
+                                    max-height: 100px;" />
+                                }
+                            </td>
+                            <td>
+                                <form asp-area="Admin" asp-controller="VehicleMedias" asp-action="SetPrimary" method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden" name="id" value="@media.Id" />
+
+                                    <input type="hidden" name="selectedVehicleId" value="@Model.SelectedVehicleId" />
+
+                                    <div class="form-check form-switch">
+
+                                        @if (media.IsPrimary)
+                                        {
+                                            <input class="form-check-input" type="checkbox" role="switch" id="primary-@media.Id"
+                                                   checked disabled />
+
+                                            <label class="form-check-label" for="primary-@media.Id">
+                                                Oui
+                                            </label>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" role="switch" id="primary-@media.Id"
+                                                   onchange="this.form.submit()" />
+
+                                            <label class="form-check-label" for="primary-@media.Id">
+                                                Non
+                                            </label>
+                                        }
+
+                                    </div>
+                                </form>
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="VehicleMedias" asp-action="Index"
+                                   asp-route-editId="@media.Id" asp-route-selectedVehicleId="@Model.SelectedVehicleId"
+                                   class="btn btn-sm btn-secondary">
+                                    Modifier
+                                </a>
+
+                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                        data-bs-target="#deleteMediaModal" data-media-id="@media.Id"
+                                        data-media-name="@media.Name">
+                                    Supprimer
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <h2 class="h4">
+            @(Model.EditModel is not null
+                ? "Modifier le média"
+                : "Ajouter un média")
+        </h2>
+
+        @if (Model.EditModel is not null)
+        {
+            <partial name="_EditForm" model="Model.EditModel" />
+        }
+        else if (Model.SelectedVehicleId.HasValue)
+        {
+            <partial name="_CreateForm" model="Model.CreateModel" />
+        }
+        else
+        {
+            <p class="text-muted">
+                Sélectionnez un véhicule pour ajouter un média.
+            </p>
+        }
+
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="deleteMediaModal" tabindex="-1" aria-labelledby="deleteMediaModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="deleteMediaModalLabel">
+                    Confirmer la suppression
+                </h2>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer">
+                
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    Voulez-vous vraiment supprimer le media <strong id="deleteMediaName"></strong> ?
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Annuler
+                </button>
+
+                <form asp-area="Admin" asp-controller="VehicleMedias" asp-action="Delete" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" id="deleteMediaId" name="id" />
+
+                    <button type="submit" class="btn btn-danger">
+                        Confirmer la suppression
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const deleteMediaModal =
+            document.getElementById('deleteMediaModal');
+
+        deleteMediaModal.addEventListener(
+            'show.bs.modal',
+            event => {
+                const button = event.relatedTarget;
+
+                const mediaId =
+                    button.getAttribute('data-media-id');
+
+                const mediaName =
+                    button.getAttribute('data-media-name');
+
+                document.getElementById('deleteMediaId')
+                    .value = mediaId;
+
+                document.getElementById('deleteMediaName')
+                    .textContent = mediaName;
+            });
+    </script>
+}
