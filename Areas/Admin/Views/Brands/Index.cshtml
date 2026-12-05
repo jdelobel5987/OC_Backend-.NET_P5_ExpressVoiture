@@ -1,16 +1,8 @@
 ﻿@model BrandIndexViewModel
 
+<partial name="_ActionsRapides" />
+
 <h1>Gestion des marques</h1>
-
-
-@if (Model.EditModel is not null)
-{
-    <partial name="_EditForm" model="Model.EditModel" />
-}
-else
-{
-    <partial name="_CreateForm" model="Model.CreateModel" />
-}
 
 @if (TempData["Error"] is string error)
 {
@@ -19,60 +11,75 @@ else
     </div>
 }
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <h2 class="h4">Marques</h2>
 
-    <tbody>
-        @foreach (var brand in Model.Brands)
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var brand in Model.Brands)
+                    {
+                        <tr>
+                            <td>@brand.Name</td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Brands" asp-action="Index" asp-route-editId="@brand.Id"
+                                   class="btn btn-sm btn-secondary">
+                                    Modifier
+                                </a>
+
+                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                        data-bs-target="#deleteBrandModal" data-brand-id="@brand.Id"
+                                        data-brand-name="@brand.Name">
+                    
+                                    Supprimer
+                                </button>
+
+                    
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <h2 class="h4">
+            @(Model.EditModel is not null
+                ? "Modifier la marque"
+                : "Ajouter une marque")
+        </h2>
+
+        @if (Model.EditModel is not null)
         {
-            <tr>
-                <td>@brand.Name</td>
-                <td>
-                    <a asp-area="Admin" asp-controller="Brands" asp-action="Index" asp-route-editId="@brand.Id"
-                       class="btn btn-sm btn-secondary">
-                        Modifier
-                    </a>
-
-                    <button type="button"
-                            class="btn btn-sm btn-danger"
-                            data-bs-toggle="modal"
-                            data-bs-target="#deleteBrandModal"
-                            data-brand-id="@brand.Id"
-                            data-brand-name="@brand.Name">
-                    
-                        Supprimer
-                    </button>
-
-                    
-                </td>
-            </tr>
+            <partial name="_EditForm" model="Model.EditModel" />
         }
-    </tbody>
-</table>
+        else
+        {
+            <partial name="_CreateForm" model="Model.CreateModel" />
+        }
+    </div>
+</div>
 
-<div class="modal fade"
-     id="deleteBrandModal"
-     tabindex="-1"
-     aria-labelledby="deleteBrandModalLabel"
-     aria-hidden="true">
+<div class="modal fade" id="deleteBrandModal" tabindex="-1" aria-labelledby="deleteBrandModalLabel" aria-hidden="true">
 
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title fs-5"
-                    id="deleteBrandModalLabel">
+                <h2 class="modal-title fs-5" id="deleteBrandModalLabel">
                     Confirmer la suppression
                 </h2>
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Fermer">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer">
                 
                 </button>
             </div>
@@ -84,26 +91,20 @@ else
             </div>
 
             <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Annuler        
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Annuler
                 </button>
 
-                <form asp-area="Admin" 
-                      asp-controller="Brands" 
-                      asp-action="Delete" 
-                      method="post">
+                <form asp-area="Admin" asp-controller="Brands" asp-action="Delete" method="post">
 
-                        @Html.AntiForgeryToken()
+                    @Html.AntiForgeryToken()
 
-                        <input type="hidden" id="deleteBrandId" name="id" />
+                    <input type="hidden" id="deleteBrandId" name="id" />
 
-                        <button type="submit" 
-                                class="btn btn-danger">
-                            Confirmer la suppression
-                        </button>
-                    </form>
+                    <button type="submit" class="btn btn-danger">
+                        Confirmer la suppression
+                    </button>
+                </form>
             </div>
         </div>
     </div>

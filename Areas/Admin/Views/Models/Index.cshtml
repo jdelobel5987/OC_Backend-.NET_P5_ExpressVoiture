@@ -1,16 +1,8 @@
 ﻿@model ModelIndexViewModel
 
+<partial name="_ActionsRapides" />
+
 <h1>Gestion des modèles</h1>
-
-
-@if (Model.EditModel is not null)
-{
-    <partial name="_EditForm" model="Model.EditModel" />
-}
-else
-{
-    <partial name="_CreateForm" model="Model.CreateModel" />
-}
 
 @if (TempData["Error"] is string error)
 {
@@ -19,62 +11,77 @@ else
     </div>
 }
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Marque</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <h2 class="h4">Modèles</h2>
 
-    <tbody>
-        @foreach (var modelv in Model.Models) //modelv stands for modelvehicle, used to avoid keyword conflict @model = data used by the view
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Marque</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var modelv in Model.Models) //modelv stands for modelvehicle, used to avoid keyword conflict with view model
+                {
+                    <tr>
+                        <td>@modelv.Name</td>
+                        <td>@modelv.BrandName</td>
+                        <td>
+                            <a asp-area="Admin" asp-controller="Models" asp-action="Index" asp-route-editId="@modelv.Id"
+                               class="btn btn-sm btn-secondary">
+                                Modifier
+                            </a>
+
+                            <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                    data-bs-target="#deleteModelModal" data-model-id="@modelv.Id"
+                                    data-model-name="@modelv.Name">
+                    
+                                Supprimer
+                            </button>
+
+                    
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <h2 class="h4">
+            @(Model.EditModel is not null
+                ? "Modifier le modèle"
+                : "Ajouter un modèle")
+        </h2>
+
+        @if (Model.EditModel is not null)
         {
-            <tr>
-                <td>@modelv.Name</td>
-                <td>@modelv.BrandName</td>
-                <td>
-                    <a asp-area="Admin" asp-controller="Models" asp-action="Index" asp-route-editId="@modelv.Id"
-                       class="btn btn-sm btn-secondary">
-                        Modifier
-                    </a>
-
-                    <button type="button"
-                            class="btn btn-sm btn-danger"
-                            data-bs-toggle="modal"
-                            data-bs-target="#deleteModelModal"
-                            data-model-id="@modelv.Id"
-                            data-model-name="@modelv.Name">
-                    
-                        Supprimer
-                    </button>
-
-                    
-                </td>
-            </tr>
+            <partial name="_EditForm" model="Model.EditModel" />
         }
-    </tbody>
-</table>
+        else
+        {
+            <partial name="_CreateForm" model="Model.CreateModel" />
+        }
+    </div>
+</div>
 
-<div class="modal fade"
-     id="deleteModelModal"
-     tabindex="-1"
-     aria-labelledby="deleteModelModalLabel"
-     aria-hidden="true">
+<div class="modal fade" id="deleteModelModal" tabindex="-1" aria-labelledby="deleteModelModalLabel" aria-hidden="true">
 
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title fs-5"
-                    id="deleteModelModalLabel">
+                <h2 class="modal-title fs-5" id="deleteModelModalLabel">
                     Confirmer la suppression
                 </h2>
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Fermer">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer">
                 
                 </button>
             </div>
@@ -86,26 +93,20 @@ else
             </div>
 
             <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Annuler        
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Annuler
                 </button>
 
-                <form asp-area="Admin" 
-                      asp-controller="Models" 
-                      asp-action="Delete" 
-                      method="post">
+                <form asp-area="Admin" asp-controller="Models" asp-action="Delete" method="post">
 
-                        @Html.AntiForgeryToken()
+                    @Html.AntiForgeryToken()
 
-                        <input type="hidden" id="deleteModelId" name="id" />
+                    <input type="hidden" id="deleteModelId" name="id" />
 
-                        <button type="submit" 
-                                class="btn btn-danger">
-                            Confirmer la suppression
-                        </button>
-                    </form>
+                    <button type="submit" class="btn btn-danger">
+                        Confirmer la suppression
+                    </button>
+                </form>
             </div>
         </div>
     </div>

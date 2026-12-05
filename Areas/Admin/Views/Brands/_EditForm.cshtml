@@ -2,12 +2,8 @@
 
 <section class="card mb-4">
     <div class="card-body">
-        <h2>Modifier la marque</h2>
 
-        <form asp-area="Admin"
-              asp-controller="Brands"
-              asp-action="Edit"
-              method="post">
+        <form asp-area="Admin" asp-controller="Brands" asp-action="Edit" method="post">
         
             @Html.AntiForgeryToken()
 
@@ -19,13 +15,15 @@
                 <span asp-validation-for="Name" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">
-                Enregistrer
-            </button>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <button type="submit" class="btn btn-primary">
+                    Enregistrer
+                </button>
 
-            <a asp-action="Index" class="btn btn-secondary">
-                Annuler
-            </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Annuler
+                </a>
+            </div>
         </form>
     </div>
 </section>

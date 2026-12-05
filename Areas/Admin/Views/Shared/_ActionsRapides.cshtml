@@ -1,0 +1,36 @@
+﻿<section class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">Actions rapides</h2>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-area="Admin"
+               asp-controller="Brands"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Gestion des marques
+            </a>
+            
+            <a asp-area="Admin"
+               asp-controller="Models"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Gestion des modèles
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="RepairTypes"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Gestion des types de réparation
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="VehicleMedias"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Gestion des medias
+            </a>
+
+        </div>
+    </div>
+</section>

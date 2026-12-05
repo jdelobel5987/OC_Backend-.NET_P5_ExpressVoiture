@@ -1,17 +1,8 @@
 ﻿@model RepairTypeIndexViewModel
 
-<h1>Gestion des types de réparation</h1>
+<partial name="_ActionsRapides" />
 
-@if (Model.EditModel is not null)
-{
-    <partial name="_EditForm"
-             model="Model.EditModel" />
-}
-else
-{
-    <partial name="_CreateForm"
-             model="Model.CreateModel" />
-}
+<h1>Gestion des types de réparation</h1>
 
 @if (TempData["Error"] is string error)
 {
@@ -20,61 +11,73 @@ else
     </div>
 }
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <h2 class="h4">Types de réparations</h2>
 
-    <tbody>
-        @foreach (var repairType in Model.RepairTypes)
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var repairType in Model.RepairTypes)
+                    {
+                        <tr>
+                            <td>@repairType.Name</td>
+
+                            <td>
+                                <a asp-area="Admin" asp-controller="RepairTypes" asp-action="Index"
+                                   asp-route-editId="@repairType.Id" class="btn btn-sm btn-secondary">
+                                    Modifier
+                                </a>
+
+                                <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                        data-bs-target="#deleteRepairTypeModal" data-repair-type-id="@repairType.Id"
+                                        data-repair-type-name="@repairType.Name">
+                                    Supprimer
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <h2 class="h4">
+            @(Model.EditModel is not null
+                ? "Modifier le type de réparation"
+                : "Ajouter un type de réparation")
+        </h2>
+
+        @if (Model.EditModel is not null)
         {
-            <tr>
-                <td>@repairType.Name</td>
-
-                <td>
-                    <a asp-area="Admin"
-                       asp-controller="RepairTypes"
-                       asp-action="Index"
-                       asp-route-editId="@repairType.Id"
-                       class="btn btn-sm btn-secondary">
-                        Modifier
-                    </a>
-
-                    <button type="button"
-                            class="btn btn-sm btn-danger"
-                            data-bs-toggle="modal"
-                            data-bs-target="#deleteRepairTypeModal"
-                            data-repair-type-id="@repairType.Id"
-                            data-repair-type-name="@repairType.Name">
-                        Supprimer
-                    </button>
-                </td>
-            </tr>
+            <partial name="_EditForm" model="Model.EditModel" />
         }
-    </tbody>
-</table>
+        else
+        {
+            <partial name="_CreateForm" model="Model.CreateModel" />
+        }
+    </div>
+</div>
 
-<div class="modal fade"
-     id="deleteRepairTypeModal"
-     tabindex="-1"
-     aria-labelledby="deleteRepairTypeModalLabel"
+<div class="modal fade" id="deleteRepairTypeModal" tabindex="-1" aria-labelledby="deleteRepairTypeModalLabel"
      aria-hidden="true">
 
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title fs-5"
-                    id="deleteRepairTypeModalLabel">
+                <h2 class="modal-title fs-5" id="deleteRepairTypeModalLabel">
                     Confirmer la suppression
                 </h2>
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Fermer">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer">
                 
                 </button>
             </div>
@@ -86,26 +89,20 @@ else
             </div>
 
             <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Annuler        
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Annuler
                 </button>
 
-                <form asp-area="Admin" 
-                      asp-controller="RepairTypes" 
-                      asp-action="Delete" 
-                      method="post">
+                <form asp-area="Admin" asp-controller="RepairTypes" asp-action="Delete" method="post">
 
-                        @Html.AntiForgeryToken()
+                    @Html.AntiForgeryToken()
 
-                        <input type="hidden" id="deleteRepairTypeId" name="id" />
+                    <input type="hidden" id="deleteRepairTypeId" name="id" />
 
-                        <button type="submit" 
-                                class="btn btn-danger">
-                            Confirmer la suppression
-                        </button>
-                    </form>
+                    <button type="submit" class="btn btn-danger">
+                        Confirmer la suppression
+                    </button>
+                </form>
             </div>
         </div>
     </div>

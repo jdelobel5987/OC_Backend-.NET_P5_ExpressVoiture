@@ -1,40 +1,46 @@
 ﻿@model VehicleMediaFormViewModel
 
-<form asp-area="Admin" asp-controller="VehicleMedias" asp-action="Create" method="post" enctype="multipart/form-data">
+<div class="card mb-4">
+    <div class="card-body">
 
-    @Html.AntiForgeryToken()
+        <form asp-area="Admin" asp-controller="VehicleMedias" asp-action="Create" method="post"
+              enctype="multipart/form-data">
 
-    <input asp-for="VehicleId" type="hidden" />
+            @Html.AntiForgeryToken()
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label">
-            Nom
-        </label>
+            <input asp-for="VehicleId" type="hidden" />
 
-        <input asp-for="Name" class="form-control" />
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">
+                    Nom
+                </label>
 
-        <span asp-validation-for="Name" class="text-danger"></span>
+                <input asp-for="Name" class="form-control" />
+
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="File" class="form-label">
+                    Sélectionnez une image
+                </label>
+
+                <input asp-for="File" type="file" class="form-control" accept="image/*" />
+
+                <span asp-validation-for="File" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsPrimary" class="form-check-input" />
+
+                <label asp-for="IsPrimary" class="form-check-label">
+                    Photo principale
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Ajouter
+            </button>
+        </form>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="File" class="form-label">
-            Sélectionnez une image
-        </label>
-
-        <input asp-for="File" type="file" class="form-control" accept="image/*" />
-
-        <span asp-validation-for="File" class="text-danger"></span>
-    </div>
-
-    <div class="form-check mb-3">
-        <input asp-for="IsPrimary" class="form-check-input" />
-
-        <label asp-for="IsPrimary" class="form-check-label">
-            Photo principale
-        </label>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Ajouter
-    </button>
-</form>
+</div>
