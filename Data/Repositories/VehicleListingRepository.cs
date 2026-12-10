@@ -42,6 +42,7 @@ namespace ExpressVoiture.Data.Repositories
                 .Select(vl => new VehicleListingItemDetailsDto
                 {
                     ListingId = vl.Id,
+                    VehicleId = vl.VehicleId,
                     AskingPrice = vl.AskingPrice,
                     AvailabilityDate = vl.AvailabilityDate,
                     Year = vl.Vehicle.Year,

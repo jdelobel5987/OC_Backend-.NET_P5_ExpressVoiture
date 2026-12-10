@@ -3,6 +3,7 @@
     public class VehicleListingItemDetailsViewModel
     {
         public int ListingId { get; init; }
+        public int VehicleId { get; init; }
         public decimal AskingPrice { get; set; }
         public DateOnly AvailabilityDate { get; set; }
         public int Year { get; set; }

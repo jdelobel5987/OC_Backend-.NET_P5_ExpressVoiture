@@ -35,6 +35,7 @@ namespace ExpressVoiture.Services
             return new VehicleListingItemDetailsViewModel
                 {
                     ListingId = details.ListingId,
+                    VehicleId = details.VehicleId,
                     AskingPrice = details.AskingPrice,
                     AvailabilityDate = details.AvailabilityDate,
                     Year = details.Year,

@@ -62,8 +62,16 @@ else
 
 @if (SignInManager.IsSignedIn(User))
 {
-	<a asp-controller="VehicleListings" asp-action="Edit" asp-route-id="@Model.ListingId" class="btn btn-warning">
+	@* <a asp-controller="VehicleListings" asp-action="Edit" asp-route-id="@Model.ListingId" class="btn btn-warning">
 		Modifier
+	</a> *@
+
+	<a asp-area="Admin"
+	   asp-controller="Dashboard" 
+	   asp-action="Index" 
+	   asp-route-selectedVehicleId="@Model.VehicleId"
+	   class="btn btn-warning">
+		Administrer le véhicule
 	</a>
 
 	<a asp-controller="VehicleListings" asp-action="Delete" asp-route-id="@Model.ListingId" class="btn btn-danger">

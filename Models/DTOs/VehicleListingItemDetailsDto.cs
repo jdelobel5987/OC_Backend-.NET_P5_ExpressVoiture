@@ -5,6 +5,7 @@ namespace ExpressVoiture.Models.DTOs
     public class VehicleListingItemDetailsDto
     {
         public int ListingId { get; init; }
+        public int VehicleId { get; init; }
         public decimal AskingPrice { get; init; }
         public DateOnly AvailabilityDate { get; init; }
         public int Year { get; init; }
