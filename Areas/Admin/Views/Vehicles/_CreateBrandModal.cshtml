@@ -1,0 +1,67 @@
+﻿<div class="modal fade"
+     id="createBrandModal"
+     tabindex="-1"
+     aria-labelledby="createBrandModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="createBrandForm"
+                  asp-area="Admin"
+                  asp-controller="Brands"
+                  asp-action="CreateFromVehicle"
+                  method="post">
+                
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5"
+                        id="createBrandModalLabel">
+                        Nouvelle marque
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="createBrandError" 
+                         class="alert alert-danger d-none">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="newBrandName"
+                               class="form-label">
+                            Nom
+                        </label>
+                        
+                        <input type="text"
+                               id="newBrandName"
+                               name="Name"
+                               class="form-control"
+                               maxLength="50"
+                               required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Annuler
+                    </button>
+                    
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Créer
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>     
+</div>

@@ -1,0 +1,477 @@
+﻿@model VehicleCreateViewModel
+
+<h1>Ajouter un véhicule</h1>
+
+<form asp-area="Admin" asp-controller="Vehicles" asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class=row g-4">
+
+        @* rubrique info véhicule *@
+        <div class="col-12 col-lg-6">
+            <section class="card mb-4">
+                <div class="card-body">
+
+                    <h2 class="h4">Informations du véhicule</h2>
+            
+                    @* Marque *@
+                    <div class="mb-3">
+                        <label asp-for="BrandId" class="form-label">
+                            Marque
+                        </label>
+                
+                        <div class="d-flex gap-2">
+
+                            <select asp-for="BrandId" id="BrandId" class="form-select">
+                    
+                                <option value="">
+                                    -- Sélectionnez une marque --
+                                </option>
+
+                                @foreach (var brand in Model.BrandOptions)
+                                {
+                                    <option value="@brand.Id">
+                                        @brand.Name
+                                    </option>
+                                }
+                            </select>
+
+                            <button type="button" class="btn btn-outline-secondary text-nowrap" data-bs-toggle="modal"
+                                    data-bs-target="#createBrandModal">
+                                + Nouvelle marque
+                            </button>
+                        </div>
+
+                        <span asp-validation-for="BrandId" class="text-danger"></span>
+                    </div>
+            
+                    @* Modèle *@
+                    <div class="mb-3">
+                        <label asp-for="ModelId" class="form-label">
+                            Modèle
+                        </label>
+
+                        <div class="d-flex gap-2">
+                            <select asp-for="ModelId" id="ModelId" class="form-select">
+                    
+                                <option value="">
+                                    -- Sélectionnez un modèle --
+                                </option>
+
+                                @foreach (var modelv in Model.ModelOptions)
+                                {
+                                    <option value="@modelv.Id" data-brand-id="@modelv.BrandId">
+                                        @modelv.Name
+                                    </option>
+                                }
+                            </select>
+
+                            <button type="button" id="openCreateModelModal"
+                                    class="btn btn-outline-secondary text-nowrap" data-bs-toggle="modal"
+                                    data-bs-target="#createModelModal">
+                                + Nouveau modèle
+                            </button>
+                        </div>
+
+                        <span asp-validation-for="ModelId" class="text-danger"></span>
+                    </div>
+            
+                    @* VIN *@
+                    <div class="mb-3">
+                        <label asp-for="Vin" class="form-label">
+                            VIN
+                        </label>
+                        <input asp-for="Vin" class="form-control" />
+                        <span asp-validation-for="Vin" class="text-danger"></span>
+                    </div>
+            
+                    @* Année *@
+                    <div class="mb-3">
+                        <label asp-for="Year" class="form-label">
+                            Année
+                        </label>
+
+                        @* <input asp-for="Year" class="form-control" /> *@
+                        <select asp-for="Year" class="form-select">
+                            <option value="">
+                                -- Sélectionner une année --
+                            </option>
+
+                            @foreach (var year in Model.YearOptions)
+                            {
+                                <option value="@year">
+                                    @year
+                                </option>
+                            }
+                        </select>
+
+                        <span asp-validation-for="Year" class="text-danger"></span>
+                    </div>
+            
+                    @* Version *@
+                    <div class="mb-3">
+                        <label asp-for="Version" class="form-label">
+                            Version
+                        </label>
+                        <input asp-for="Version" class="form-control" />
+                        <span asp-validation-for="Version" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        @* rubrique info acquisition et disponibilité *@
+        <div class="col-12 col-lg-6">
+            <div class="d-flex flex-column">
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="h4">Informations d'achat</h2>
+
+                        @* Prix *@
+                        <div class="mb-3">
+                            <label asp-for="PurchasePrice" class="form-label">
+                                Prix d'achat
+                            </label>
+
+                            <input asp-for="PurchasePrice" class="form-control" />
+
+                            <span asp-validation-for="PurchasePrice" class="text-danger">
+                            </span>
+                        </div>
+
+                        @* Date *@
+                        <div class="mb-3">
+                            <label asp-for="PurchaseDate" class="form-label">
+                                Date d'achat
+                            </label>
+
+                            <input asp-for="PurchaseDate" type="date" class="form-control" />
+
+                            <span asp-validation-for="PurchaseDate" class="text-danger">
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="h4">Annonce</h2>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="IsAvailableForSale" class="form-check-input" id="IsAvailableForSale" />
+
+                            <label asp-for="IsAvailableForSale" class="form-check-label">
+                                Disponible à la vente
+                            </label>
+                        </div>
+
+                        <div id="availabilityFields" class="d-none">
+
+                            <div class="mb-3">
+                                <label asp-for="AvailabilityDate" class="form-label">
+                                    Date de disponibilité
+                                </label>
+
+                                <input asp-for="AvailabilityDate" type="date" class="form-control" />
+
+                                <span asp-validation-for="AvailabilityDate" class="text-danger">
+                                </span>
+                            </div>
+
+                            <div class="alert alert-info">
+                                Prix demandé (calcul automatique) :
+                                <strong id="askingPricePreview">
+                                    -
+                                </strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="d-flex flex-column gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer le véhicule
+                    </button>
+
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</form>
+
+<partial name="_CreateBrandModal" />
+<partial name="_CreateModelModal" />
+
+@section Scripts {
+    <script>
+        const brandSelect = document.getElementById('BrandId');
+        const modelSelect = document.getElementById('ModelId');
+        const modelOptions =
+            Array.from(
+                modelSelect.querySelectorAll(
+                    'option[data-brand-id]'
+                ));
+        const modelCreationButton = document.getElementById('openCreateModelModal');
+        
+        const createModelModal = document.getElementById('createModelModal');
+        const newModelBrandId = document.getElementById('newModelBrandId');
+        @* const selectedBrandForModel = document.getElementById('selectedBrandForModel'); *@
+        const createModelModalLabel = document.getElementById('createModelModalLabel');
+        
+        const availabilityCheckbox = document.getElementById('IsAvailableForSale');
+        const availabilityFields = document.getElementById('availabilityFields');
+        const availabilityDate = document.getElementById('AvailabilityDate');
+        const askingPriceInput = document.getElementById('PurchasePrice');
+        const askingPricePreview = document.getElementById('askingPricePreview');
+
+
+        function filterModels(resetSelection) {
+            const brandId = brandSelect.value;
+
+            if (resetSelection) {
+                modelSelect.value = '';
+            }
+
+            modelSelect.disabled = brandId === '';
+
+            for (const option of modelOptions) {
+                const matches =
+                    option.dataset.brandId === brandId;
+
+                option.hidden = !matches;
+            }
+        }
+
+        function updateModelCreationButton() {
+            modelCreationButton.disabled =
+                brandSelect.value === '';
+        }
+
+        function updateAvailabilityFields() {
+            const isAvailable = availabilityCheckbox.checked;
+
+            availabilityFields.classList.toggle('d-none', !isAvailable);
+
+            availabilityDate.required = isAvailable;
+
+            updateAskingPrice();
+        }
+
+        function updateAskingPrice() {
+            const normalizedValue = askingPriceInput.value.replace(',', '.');
+            const purchasePrice = Number.parseFloat(normalizedValue) || 0;
+            const askingPrice = purchasePrice + 500;
+
+            askingPricePreview.textContent =
+                askingPrice.toLocaleString(
+                    'fr-FR',
+                    {
+                        style: 'currency',
+                        currency: 'EUR'
+                    }
+                );
+        }
+
+        availabilityCheckbox.addEventListener(
+            'change',
+            updateAvailabilityFields
+        );
+
+        askingPriceInput.addEventListener(
+            'input',
+            updateAskingPrice
+        );
+
+        updateAvailabilityFields();
+
+
+        brandSelect.addEventListener(
+            'change',
+            () => {
+                filterModels(true);
+                updateModelCreationButton();
+            });
+
+        createModelModal.addEventListener(
+            'show.bs.modal',
+            event => {
+                if (brandSelect.value === '') {
+                    event.preventDefault();
+                    return;
+                }
+
+                const selectedOption =
+                    brandSelect.options[
+                    brandSelect.selectedIndex
+                    ];
+
+                const brandName =
+                    selectedOption.textContent.trim();
+
+                newModelBrandId.value =
+                    brandSelect.value;
+
+                createModelModalLabel.textContent =
+                    `Nouveau modèle pour ${brandName}`;
+
+                @* selectedBrandForModel.textContent =
+                    `Marque sélectionnée : ${brandName}`; *@
+            });
+
+        function getErrorMessage(data) {
+            if (data.message) {
+                return data.message;
+            }
+
+            if (data.errors) {
+                return Object.values(data.errors)
+                    .flat()
+                    .join(' ');
+            }
+
+            return 'La création n’a pas pu être effectuée.';
+        }
+
+        async function submitModalForm(
+            event,
+            errorElement,
+            onSuccess) {
+            
+            event.preventDefault();
+
+            const form =
+                event.currentTarget;
+
+            errorElement.classList.add('d-none');
+            errorElement.textContent = '';
+
+            try {
+                const response =
+                    await fetch(
+                        form.action,
+                        {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: {
+                                'X-Requested-With':
+                                    'XMLHttpRequest'
+                            }
+                        });
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+                    errorElement.textContent =
+                        getErrorMessage(data);
+
+                    errorElement.classList.remove('d-none');
+
+                    return;
+                }
+
+                onSuccess(data, form);
+            }
+            catch {
+                errorElement.textContent =
+                    'Une erreur technique est survenue.';
+
+                errorElement.classList.remove('d-none');
+            }
+        }
+
+        document
+            .getElementById('createBrandForm')
+            .addEventListener(
+                'submit',
+                event => {
+                    const errorElement =
+                        document.getElementById(
+                            'createBrandError');
+
+                    submitModalForm(
+                        event,
+                        errorElement,
+                        (data, form) => {
+                            const option =
+                                new Option(
+                                    data.name,
+                                    data.id,
+                                    true,
+                                    true);
+
+                            brandSelect.add(option);
+
+                            brandSelect.dispatchEvent(
+                                new Event('change'));
+
+                            form.reset();
+
+                            bootstrap.Modal
+                                .getOrCreateInstance(
+                                    document.getElementById(
+                                        'createBrandModal'))
+                                .hide();
+                        });
+                });
+
+        document
+            .getElementById('createModelForm')
+            .addEventListener(
+                'submit',
+                event => {
+                    const errorElement =
+                        document.getElementById(
+                            'createModelError');
+
+                    submitModalForm(
+                        event,
+                        errorElement,
+                        (data, form) => {
+                            const option =
+                                new Option(
+                                    data.name,
+                                    data.id,
+                                    true,
+                                    true);
+
+                            option.dataset.brandId =
+                                data.brandId;
+
+                            modelSelect.add(option);
+                            modelOptions.push(option);
+
+                            filterModels(false);
+
+                            modelSelect.value =
+                                data.id;
+
+                            form.reset();
+
+                            bootstrap.Modal
+                                .getOrCreateInstance(
+                                    document.getElementById(
+                                        'createModelModal'))
+                                .hide();
+                        });
+                });
+
+        filterModels(false);
+        updateModelCreationButton();
+    </script>
+    
+}

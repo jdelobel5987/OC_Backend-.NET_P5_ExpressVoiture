@@ -63,29 +63,40 @@ public class ModelAdminService(
         return page;
     }
 
-    public async Task<bool> CreateAsync(ModelFormViewModel model)
+    public async Task<int?> CreateAsync(ModelFormViewModel model)
     {
         var brand = await brandRepository.GetByIdAsync(model.BrandId);
 
         if (brand is null)
-            return false;
+            return null;
 
         var name = model.Name.Trim();
 
-        var nameExists = await modelRepository.NameExistsForBrandAsync(name, model.BrandId);
+        var nameExists = await modelRepository.NameExistsForBrandAsync(
+            name,
+            model.BrandId);
 
         if (nameExists)
-            return false;
+            return null;
 
-        await modelRepository.AddAsync(new Model
+        var vehicleModel = new Model
         {
             Name = name,
             BrandId = model.BrandId
-        });
+        };
 
-        await unitOfWork.SaveChangesAsync();
+        await modelRepository.AddAsync(vehicleModel);
 
-        return true;
+        try
+        {
+            await unitOfWork.SaveChangesAsync();
+
+            return vehicleModel.Id;
+        }
+        catch (DbUpdateException)
+        {
+            return null;
+        }
     }
 
     public async Task<bool> UpdateAsync(ModelFormViewModel model)

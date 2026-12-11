@@ -40,20 +40,26 @@ public class BrandAdminService(
         return model;
     }
 
-    public async Task<bool> CreateAsync(BrandFormViewModel model)
+    public async Task<int?> CreateAsync(BrandFormViewModel model)
     {
         var name = model.Name.Trim();
 
-        if (await brandRepository.NameExistsAsync(name)) return false;
+        if (await brandRepository.NameExistsAsync(name)) return null;
 
-        await brandRepository.AddAsync(new Brand
+        var brand = new Brand { Name = name };
+
+        await brandRepository.AddAsync(brand);
+
+        try
         {
-            Name = name
-        });
+            await unitOfWork.SaveChangesAsync();
 
-        await unitOfWork.SaveChangesAsync();
-
-        return true;
+            return brand.Id;
+        }
+        catch (DbUpdateException)
+        {
+            return null;
+        }
     }
 
     public async Task<bool> UpdateAsync(BrandFormViewModel model)

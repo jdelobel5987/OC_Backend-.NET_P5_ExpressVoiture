@@ -33,6 +33,7 @@ builder.Services.AddScoped<IModelAdminService, ModelAdminService>();
 builder.Services.AddScoped<IRepairTypeAdminService, RepairTypeAdminService>();
 builder.Services.AddScoped<IVehicleMediaAdminService, VehicleMediaAdminService>();
 builder.Services.AddScoped<IMediaStorageService, LocalMediaStorageService>();
+builder.Services.AddScoped<IVehicleAdminService, VehicleAdminService>();
 
 // Repositories
 builder.Services.AddScoped<IVehicleListingRepository, VehicleListingRepository>();

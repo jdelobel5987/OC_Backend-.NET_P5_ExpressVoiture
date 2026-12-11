@@ -1,0 +1,72 @@
+﻿<div class="modal fade"
+     id="createModelModal"
+     tabindex="-1"
+     aria-labelledby="createModelModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form id="createModelForm"
+                  asp-area="Admin"
+                  asp-controller="Models"
+                  asp-action="CreateFromVehicle"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       id="newModelBrandId"
+                       name="BrandId" />
+
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5"
+                        id="createModelModalLabel">
+                        Nouveau modèle
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Fermer">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="createModelError"
+                         class="alert alert-danger d-none">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="newModelName"
+                               class="form-label">
+                            Nom
+                        </label>
+
+                        <input type="text"
+                               id="newModelName"
+                               name="Name"
+                               class="form-control"
+                               maxlength="50"
+                               required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Annuler
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Créer
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

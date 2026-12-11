@@ -6,7 +6,7 @@ public interface IModelAdminService
 {
     Task<ModelIndexViewModel> GetIndexModelAsync(int? editId = null);
 
-    Task<bool> CreateAsync(ModelFormViewModel model);
+    Task<int?> CreateAsync(ModelFormViewModel model);
 
     Task<bool> UpdateAsync(ModelFormViewModel model);
 

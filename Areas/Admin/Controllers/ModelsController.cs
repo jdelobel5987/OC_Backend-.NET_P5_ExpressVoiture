@@ -34,9 +34,9 @@ namespace ExpressVoiture.Areas.Admin.Controllers
                 return View("Index", page);
             }
 
-            var created = await modelAdminService.CreateAsync(model);
+            var modelId = await modelAdminService.CreateAsync(model);
 
-            if (!created)
+            if (modelId is null)
             {
                 ModelState.AddModelError(
                     nameof(model.Name),
@@ -53,6 +53,31 @@ namespace ExpressVoiture.Areas.Admin.Controllers
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        // creation depuis le formulaire d'ajout d'un véhicule
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateFromVehicle(
+            ModelFormViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return ValidationProblem(ModelState);
+
+            var modelId = await modelAdminService.CreateAsync(model);
+
+            if (modelId is null)
+                return Conflict(new
+                {
+                    message = "Ce modèle existe déjà pour cette marque."
+                });
+
+            return Ok(new
+            {
+                id = modelId.Value,
+                name = model.Name.Trim(),
+                brandId = model.BrandId
+            });
         }
 
         [HttpPost]

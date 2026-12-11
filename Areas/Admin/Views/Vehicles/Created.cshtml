@@ -1,0 +1,29 @@
+﻿@model int
+
+<h1>Véhicule créé</h1>
+
+<div class="alert alert-success">
+    Le véhicule a été créé avec succès.
+</div>
+
+<p>
+    Vous pouvez maintenant lui ajouter des photos ou consulter son dashboard.
+</p>
+
+<div class="d-flex gap-2">
+    <a asp-area="Admin"
+       asp-controller="VehicleMedias"
+       asp-action="Index"
+       asp-route-selectedVehicleId="@Model"
+       class="btn btn-primary">
+        Ajouter des médias
+    </a>
+    
+    <a asp-area="Admin"
+       asp-controller="Dashboard"
+       asp-action="Index"
+       asp-route-selectedVehicleId="@Model"
+       class="btn btn-outline-secondary">
+        Voir le dashboard
+    </a>
+</div>
